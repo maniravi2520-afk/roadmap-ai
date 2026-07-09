@@ -1,0 +1,36 @@
+{
+  "best_model": "random_forest",
+  "numeric_features": [
+    "age",
+    "year",
+    "cgpa",
+    "programming_skills",
+    "communication_skills",
+    "problem_solving",
+    "python",
+    "sql",
+    "statistics",
+    "ml_knowledge",
+    "dl_knowledge",
+    "projects_completed",
+    "internship_experience",
+    "daily_study_hours",
+    "current_skill_score",
+    "job_readiness_score"
+  ],
+  "categorical_features": [
+    "department",
+    "learning_style",
+    "preferred_domain"
+  ],
+  "model_comparison": {
+    "decision_tree": 0.78,
+    "random_forest": 0.8233,
+    "logistic_regression": 0.8167
+  },
+  "classes": [
+    "Advanced",
+    "Beginner",
+    "Intermediate"
+  ]
+}

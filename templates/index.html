@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RoadmapAI — Your Career, Mapped by AI</title>
+<meta name="description" content="AI-powered personalized learning roadmaps for students, built from ML skill prediction and skill-gap analysis." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- ===================== AMBIENT BACKGROUND ===================== -->
+<div class="bg-field" aria-hidden="true">
+  <div class="bg-blob bg-blob--a"></div>
+  <div class="bg-blob bg-blob--b"></div>
+  <div class="bg-blob bg-blob--c"></div>
+  <div class="bg-grain"></div>
+</div>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="#top" class="brand">
+      <span class="brand__mark">
+        <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+          <path d="M4 26C10 26 10 14 16 14C22 14 22 6 28 6" stroke="url(#navGrad)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="4" cy="26" r="2.4" fill="#46E0C8"/>
+          <circle cx="28" cy="6" r="2.4" fill="#7C6FF5"/>
+          <defs><linearGradient id="navGrad" x1="4" y1="26" x2="28" y2="6"><stop stop-color="#46E0C8"/><stop offset="1" stop-color="#7C6FF5"/></linearGradient></defs>
+        </svg>
+      </span>
+      <span class="brand__name">RoadmapAI</span>
+    </a>
+
+    <nav class="navlinks" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#assessment">Assessment</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="navbar__actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark or light mode" title="Toggle theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18"><path d="M12 4V2M12 22v-2M4.9 4.9 3.5 3.5M20.5 20.5l-1.4-1.4M4 12H2m20 0h-2M4.9 19.1 3.5 20.5M20.5 3.5l-1.4 1.4M12 17a5 5 0 100-10 5 5 0 000 10z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a href="#assessment" class="btn btn--primary btn--sm">Start assessment</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home">
+    <div class="hero__content">
+      <p class="eyebrow">Skill prediction · Gap analysis · Generative roadmap</p>
+      <h1 class="hero__title">
+        Your career has a route.<br>
+        <span class="text-gradient">We plot it, skill by skill.</span>
+      </h1>
+      <p class="hero__sub">
+        RoadmapAI reads your academic profile through a trained ML model, measures the exact
+        gap between where you are and where your target role needs you to be, then asks
+        Gemini to write the six-month plan that closes it — nothing templated, nothing generic.
+      </p>
+      <div class="hero__cta">
+        <a href="#assessment" class="btn btn--primary btn--lg">
+          Build my roadmap
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#how" class="btn btn--ghost btn--lg">See how it works</a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="stat">
+          <span class="stat__value">3</span>
+          <span class="stat__label">ML models compared per prediction</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">10</span>
+          <span class="stat__label">Career tracks with mapped skill baselines</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value">0</span>
+          <span class="stat__label">Hardcoded roadmaps — every plan is generated</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <svg class="route-svg" viewBox="0 0 420 460" fill="none">
+        <path id="heroRoute" d="M40 40C40 140 200 60 200 160C200 260 360 200 360 300C360 380 220 360 220 430"
+              stroke="url(#routeGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 10"/>
+        <path d="M40 40C40 140 200 60 200 160C200 260 360 200 360 300C360 380 220 360 220 430"
+              stroke="url(#routeGrad)" stroke-width="1" opacity="0.25"/>
+        <circle class="route-node" cx="40" cy="40" r="7"/>
+        <circle class="route-node" cx="200" cy="160" r="7"/>
+        <circle class="route-node" cx="360" cy="300" r="7"/>
+        <circle class="route-node route-node--end" cx="220" cy="430" r="9"/>
+        <circle class="route-glow" r="5"><animateMotion dur="5.5s" repeatCount="indefinite" path="M40 40C40 140 200 60 200 160C200 260 360 200 360 300C360 380 220 360 220 430"/></circle>
+        <text x="52" y="36" class="route-label">Profile</text>
+        <text x="212" y="156" class="route-label">Predict</text>
+        <text x="372" y="296" class="route-label">Gap analysis</text>
+        <text x="232" y="426" class="route-label">Your roadmap</text>
+        <defs>
+          <linearGradient id="routeGrad" x1="40" y1="40" x2="220" y2="430">
+            <stop stop-color="#46E0C8"/><stop offset="0.55" stop-color="#7C6FF5"/><stop offset="1" stop-color="#FF6B6B"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================== HOW IT WORKS ===================== -->
+  <section class="how" id="how">
+    <p class="eyebrow eyebrow--center">How it works</p>
+    <h2 class="section-title">Four stops, one route</h2>
+
+    <div class="how__grid">
+      <div class="how-card reveal">
+        <span class="how-card__node">Profile</span>
+        <h3>Tell us where you're starting</h3>
+        <p>Academics, self-rated skills, study habits — a two-minute assessment, not a form to dread.</p>
+      </div>
+      <div class="how-card reveal">
+        <span class="how-card__node">Predict</span>
+        <h3>ML reads your level</h3>
+        <p>A Random Forest model — chosen after competing against Decision Tree and Logistic Regression on held-out accuracy — classifies you as Beginner, Intermediate, or Advanced, with a confidence score.</p>
+      </div>
+      <div class="how-card reveal">
+        <span class="how-card__node">Gap analysis</span>
+        <h3>We measure the distance</h3>
+        <p>Your skills vs. the baseline your target role actually requires — ranked by priority, tagged by difficulty, timed in weeks.</p>
+      </div>
+      <div class="how-card reveal">
+        <span class="how-card__node">Roadmap</span>
+        <h3>Gemini writes the plan</h3>
+        <p>A six-month, week-by-week plan generated fresh for your profile — projects, resources, resume and interview prep included.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ASSESSMENT ===================== -->
+  <section class="assessment" id="assessment">
+    <p class="eyebrow eyebrow--center">Assessment</p>
+    <h2 class="section-title">Let's map your route</h2>
+
+    <div class="assessment__panel glass">
+
+      <!-- Step indicator -->
+      <ol class="steps" id="stepIndicator">
+        <li class="step is-active" data-step="1"><span class="step__dot">1</span><span class="step__label">Profile</span></li>
+        <li class="step" data-step="2"><span class="step__dot">2</span><span class="step__label">Skills</span></li>
+        <li class="step" data-step="3"><span class="step__dot">3</span><span class="step__label">Goal</span></li>
+        <li class="step" data-step="4"><span class="step__dot">4</span><span class="step__label">Review</span></li>
+      </ol>
+
+      <form id="assessmentForm" novalidate>
+
+        <!-- STEP 1: Profile -->
+        <fieldset class="form-step is-active" data-step="1">
+          <legend class="form-step__title">Your profile</legend>
+          <div class="field-grid">
+            <label class="field">
+              <span>Name</span>
+              <input type="text" name="student_name" placeholder="e.g. Arjun Kumar" required>
+            </label>
+            <label class="field">
+              <span>Age</span>
+              <input type="number" name="age" min="16" max="35" value="21" required>
+            </label>
+            <label class="field">
+              <span>Department</span>
+              <select name="department" required>
+                <option value="CSE">CSE</option>
+                <option value="IT">IT</option>
+                <option value="ECE">ECE</option>
+                <option value="EEE">EEE</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Civil">Civil</option>
+                <option value="AI & DS">AI & DS</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Year</span>
+              <select name="year" required>
+                <option value="1">1st year</option>
+                <option value="2">2nd year</option>
+                <option value="3">3rd year</option>
+                <option value="4" selected>4th year</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>CGPA</span>
+              <input type="number" name="cgpa" min="5" max="10" step="0.01" value="8.0" required>
+            </label>
+            <label class="field">
+              <span>Learning style</span>
+              <select name="learning_style" required>
+                <option value="Visual">Visual</option>
+                <option value="Reading/Writing">Reading / Writing</option>
+                <option value="Hands-on" selected>Hands-on</option>
+                <option value="Auditory">Auditory</option>
+                <option value="Mixed">Mixed</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Projects completed</span>
+              <input type="number" name="projects_completed" min="0" max="20" value="2" required>
+            </label>
+            <label class="field field--toggle">
+              <span>Internship experience</span>
+              <input type="checkbox" name="internship_experience" class="toggle-input">
+              <span class="toggle-track" aria-hidden="true"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <label class="field field--range">
+            <span>Daily study hours <output id="studyHoursOut">3</output></span>
+            <input type="range" name="daily_study_hours" min="0.5" max="8" step="0.5" value="3">
+          </label>
+        </fieldset>
+
+        <!-- STEP 2: Skills -->
+        <fieldset class="form-step" data-step="2">
+          <legend class="form-step__title">Rate yourself, honestly</legend>
+          <p class="form-step__hint">0 = never touched it, 10 = you could teach it. Honest numbers make the roadmap useful. Rate at least 5 skills to continue.</p>
+          <p class="field-error" id="skillsMinError" hidden></p>
+          <div class="skill-cards" id="skillCards"><!-- injected by script.js from SKILLS --></div>
+        </fieldset>
+
+        <!-- STEP 3: Goal -->
+        <fieldset class="form-step" data-step="3">
+          <legend class="form-step__title">Where are you headed?</legend>
+          <p class="form-step__hint">Search and select the exact role you're targeting — your roadmap, skill-gap analysis, and Gemini plan are all built around this choice.</p>
+
+          <div class="career-search" id="careerSearch">
+            <label class="field" for="careerSearchInput">
+              <span>Career role</span>
+              <div class="career-search__input-wrap">
+                <input
+                  type="text"
+                  id="careerSearchInput"
+                  class="career-search__input"
+                  placeholder="Type to search, e.g. &quot;Machine Learning&quot;…"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-controls="careerSearchDropdown"
+                  aria-autocomplete="list"
+                >
+                <button type="button" class="career-search__clear" id="careerSearchClear" aria-label="Clear selected role" hidden>&times;</button>
+              </div>
+            </label>
+            <ul class="career-search__dropdown" id="careerSearchDropdown" role="listbox" hidden></ul>
+          </div>
+
+          <div class="career-badge" id="careerBadge" hidden>
+            <span class="career-badge__label">Selected role</span>
+            <span class="career-badge__value" id="careerBadgeValue"></span>
+          </div>
+          <p class="field-error" id="careerGoalError" hidden>Please search and select a career role to continue.</p>
+
+          <input type="hidden" name="career_goal" id="careerGoalInput" required>
+
+          <label class="field" style="margin-top:1.75rem;max-width:340px;">
+            <span>Preferred domain</span>
+            <select name="preferred_domain" required>
+              <option value="Data Analytics">Data Analytics</option>
+              <option value="Machine Learning">Machine Learning</option>
+              <option value="Web Development">Web Development</option>
+              <option value="Cloud Computing">Cloud Computing</option>
+              <option value="Cybersecurity">Cybersecurity</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Backend Development">Backend Development</option>
+              <option value="Mobile Development">Mobile Development</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <!-- STEP 4: Review -->
+        <fieldset class="form-step" data-step="4">
+          <legend class="form-step__title">Review before we generate</legend>
+          <div class="career-badge career-badge--review" id="reviewCareerBadge">
+            <span class="career-badge__label">Generating a roadmap for</span>
+            <span class="career-badge__value" id="reviewCareerValue">—</span>
+          </div>
+          <div class="review-grid" id="reviewGrid"><!-- injected --></div>
+          <p class="field-error" id="reviewValidationError" hidden></p>
+          <p class="form-step__hint">This calls your ML prediction, skill-gap analysis, and Gemini roadmap generation — usually 10–20 seconds.</p>
+        </fieldset>
+
+        <div class="form-nav">
+          <button type="button" class="btn btn--ghost" id="prevStep" disabled>Back</button>
+          <button type="button" class="btn btn--primary" id="nextStep">Continue</button>
+          <button type="submit" class="btn btn--primary btn--generate" id="generateBtn" hidden>
+            Generate my roadmap
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== LOADING ===================== -->
+  <section class="loading-screen" id="loadingScreen" hidden aria-live="polite">
+    <div class="loading-panel glass">
+      <svg class="loading-route" viewBox="0 0 300 80" fill="none">
+        <path d="M10 60C60 60 60 20 110 20C160 20 160 60 210 60C240 60 250 40 290 40"
+              stroke="url(#loadGrad)" stroke-width="3" stroke-linecap="round"/>
+        <circle r="5" fill="#46E0C8"><animateMotion dur="2.2s" repeatCount="indefinite" path="M10 60C60 60 60 20 110 20C160 20 160 60 210 60C240 60 250 40 290 40"/></circle>
+        <defs><linearGradient id="loadGrad" x1="10" y1="60" x2="290" y2="40"><stop stop-color="#46E0C8"/><stop offset="1" stop-color="#7C6FF5"/></linearGradient></defs>
+      </svg>
+      <p class="loading-message" id="loadingMessage">Analyzing your skills…</p>
+      <div class="loading-bar"><div class="loading-bar__fill" id="loadingFill"></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <section class="dashboard" id="dashboard" hidden>
+    <div class="dashboard__header">
+      <div>
+        <p class="eyebrow">Your results</p>
+        <h2 class="section-title" id="dashGreeting">Here's your route</h2>
+      </div>
+      <div class="dashboard__actions">
+        <button class="btn btn--ghost btn--sm" id="startOverBtn">Start over</button>
+        <button class="btn btn--primary btn--sm" id="downloadPdfBtn">
+          Download PDF
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="dashError" class="banner banner--error" hidden></div>
+
+    <div class="dashboard__grid">
+
+      <!-- Profile + level card -->
+      <div class="card glass card--profile">
+        <h3 class="card__title">Profile</h3>
+        <dl class="profile-list" id="profileList"></dl>
+      </div>
+
+      <div class="card glass card--level">
+        <h3 class="card__title">Learning level</h3>
+        <div class="level-badge" id="levelBadge">
+          <svg viewBox="0 0 120 120" class="confidence-ring">
+            <circle cx="60" cy="60" r="52" class="confidence-ring__track"/>
+            <circle cx="60" cy="60" r="52" class="confidence-ring__fill" id="confidenceFill"/>
+          </svg>
+          <div class="level-badge__text">
+            <span class="level-badge__level" id="levelValue">—</span>
+            <span class="level-badge__confidence" id="confidenceValue">—</span>
+          </div>
+        </div>
+        <p class="card__hint" id="modelUsedText"></p>
+      </div>
+
+      <!-- Skill gap -->
+      <div class="card glass card--wide">
+        <h3 class="card__title">Skill gap — current vs. required</h3>
+        <div class="skill-gap-chart" id="skillGapChart"></div>
+        <div class="tag-row" id="priorityTags"></div>
+        <p class="card__hint" id="completionWeeksText"></p>
+      </div>
+
+      <!-- Progress tracker -->
+      <div class="card glass card--wide">
+        <h3 class="card__title">Progress tracker</h3>
+        <p class="card__hint">Check off weeks as you complete them. Saved on this device.</p>
+        <div class="progress-bar-outer">
+          <div class="progress-bar-inner" id="progressBarInner"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">0 of 0 weeks complete</span>
+      </div>
+
+      <!-- Roadmap timeline -->
+      <div class="card glass card--full">
+        <h3 class="card__title">Weekly milestones</h3>
+        <div class="timeline" id="timeline"></div>
+      </div>
+
+      <!-- Monthly milestones -->
+      <div class="card glass card--full">
+        <h3 class="card__title">Monthly milestones</h3>
+        <div class="milestone-grid" id="monthlyMilestones"></div>
+      </div>
+
+      <!-- Projects -->
+      <div class="card glass card--full">
+        <h3 class="card__title">Recommended projects</h3>
+        <div class="project-grid" id="projectGrid"></div>
+      </div>
+
+      <!-- Resume / LinkedIn / Interview -->
+      <div class="card glass">
+        <h3 class="card__title">Resume suggestions</h3>
+        <ul class="bullet-list" id="resumeList"></ul>
+      </div>
+      <div class="card glass">
+        <h3 class="card__title">LinkedIn tips</h3>
+        <ul class="bullet-list" id="linkedinList"></ul>
+      </div>
+      <div class="card glass card--wide">
+        <h3 class="card__title">Interview preparation</h3>
+        <div id="interviewPrep"></div>
+      </div>
+
+      <!-- Resources -->
+      <div class="card glass card--full">
+        <h3 class="card__title">Resources</h3>
+        <div class="resource-tabs" id="resourceTabs">
+          <div class="resource-tabs__nav" id="resourceTabNav"></div>
+          <div class="resource-tabs__panels" id="resourceTabPanels"></div>
+        </div>
+      </div>
+
+      <div class="card glass card--full">
+        <h3 class="card__title">Career advice</h3>
+        <p id="careerAdvice" class="card__prose"></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq" id="faq">
+    <p class="eyebrow eyebrow--center">FAQ</p>
+    <h2 class="section-title">Before you start</h2>
+    <div class="faq__list">
+      <details class="faq-item">
+        <summary>Is the roadmap actually different for every student?</summary>
+        <p>Yes. Your profile and skill gaps are passed to Gemini fresh each time — nothing in the plan is pre-written or templated.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What does the ML model actually predict?</summary>
+        <p>A Random Forest classifier (chosen after comparing against Decision Tree and Logistic Regression on held-out accuracy) estimates whether you're at a Beginner, Intermediate, or Advanced learning stage, with a confidence score.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Where does the skill-gap baseline come from?</summary>
+        <p>Each career track has a required-skill baseline built from typical fresher-role expectations. Your self-rated skills are compared against it directly.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Is my data stored anywhere?</summary>
+        <p>Progress-tracker checkmarks are saved locally in your browser. Account history and cloud storage are on the roadmap — not live yet.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span>RoadmapAI — built on scikit-learn and Gemini.</span>
+    <span class="footer__muted">Not affiliated with any university or employer.</span>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
